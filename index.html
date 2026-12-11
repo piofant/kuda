@@ -7,6 +7,9 @@
 <title>Афиша: экстатик, контакт, импро</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="https://piofant.github.io/pupa/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://piofant.github.io/pupa/icon-192.png">
+<link rel="apple-touch-icon" href="https://piofant.github.io/pupa/apple-touch-icon.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--fg:#1d1d1f;--muted:#6e6e73;--line:#e8e6e1;--soft:#f5f4f1;--accent:#e8702a;--accent-soft:#fdf0e6;--accent-dark:#b9541a;--lime:#c5f02a;--lime-soft:#f6fbe2;--lime-ink:#2f3d00;--cyan:#e8702a;--cyan-soft:#f5f4f1;--we:#fbf8f3;--ok:#1d7f55;--ok-soft:#e5f3ec;--err:#b3261e}
@@ -622,7 +625,7 @@ function openShared() {
   jump(e);
   openEvent(e);
 }
-function shareUrl(e) { return `${PUPA_SITE}?e=${e.key}&c=${S.city || ''}`; }
+function shareUrl(e) { return `${PUPA_SITE}e/${e.key}/`; }  // страничка с превью события (event_pages.py) → сразу на ?e=&c=
 async function shareEvent(e) {
   const url = shareUrl(e), text = `${e.title || 'Событие'}, ${when(e)}`;
   if (SV.el) SV.paused = true;
